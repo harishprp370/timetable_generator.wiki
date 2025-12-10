@@ -1,12 +1,28 @@
 # 🏗 System Architecture
 
-┌──────────────┐ POST/GET ┌──────────────┐
-│ React (UI) │ ⇄ REST API ⇄ │ Django API │
-│ Vite+TS │ │ CSP Engine │
-└───────┬──────┘ └──────┬──────┘
-│ │
-▼ ▼
-Browser Local PostgreSQL DB
+```
+┌─────────────────┐    HTTP/REST    ┌─────────────────┐
+│   React Frontend│ ─────────────→  │  Django Backend │
+│   (Port 5173)   │                 │   (Port 8000)   │
+│                 │ ←─────────────── │                 │
+├─────────────────┤                 ├─────────────────┤
+│ • SetupWizard   │                 │ • Authentication│
+│ • Dashboard     │                 │ • Views/APIs    │
+│ • TimetableView │                 │ • Models        │
+│ • TimetableList │                 │ • CSP Algorithm │
+└─────────────────┘                 └─────────────────┘
+                                             │
+                                             │
+                                    ┌─────────────────┐
+                                    │  PostgreSQL DB  │
+                                    │   (Port 5432)   │
+                                    │                 │
+                                    │ • User Data     │
+                                    │ • Institution   │
+                                    │ • Timetables    │
+                                    └─────────────────┘
+```
+
 
 
 ---
